@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Prediction Result</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>Hasil Prediksi</h1>
+    <div class="card">
+      <h2>Prediksi Kategori Harga: <span class="pred">{{ prediction }}</span></h2>
+      <h3>Probabilitas per Kelas</h3>
+      <ul class="probs">
+        {% for cls, p in probabilities.items() %}
+        <li>{{ cls }} : {{ (p*100)|round(2) }}%</li>
+        {% endfor %}
+      </ul>
+
+      <h3>Input yang dimasukkan</h3>
+      <table>
+        <thead><tr><th>Feature</th><th>Value</th></tr></thead>
+        <tbody>
+            {% for f, v in paired %}
+                <li>{{ f }} : {{ v }}</li>
+            {% endfor %}
+        </tbody>
+      </table>
+
+      <div class="form-actions">
+        <a href="{{ url_for('index') }}" class="btn">Prediksi Lagi</a>
+        <a href="{{ url_for('train') }}" class="btn btn-ghost">Train & Evaluasi Ulang</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

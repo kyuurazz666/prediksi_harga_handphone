@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Training Results</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>Hasil Training Model Random Forest</h1>
+    <div class="metrics">
+      <p><strong>Train accuracy:</strong> {{ train_acc | round(4) }}</p>
+      <p><strong>Test accuracy:</strong> {{ test_acc | round(4) }}</p>
+      <p><strong>Waktu training (s):</strong> {{ elapsed | round(2) }}</p>
+    </div>
+
+    <section class="card">
+      <h2>Classification Report</h2>
+      <pre class="report">{{ classification_report }}</pre>
+    </section>
+
+    <div class="row">
+      <div class="card">
+        <h3>Confusion Matrix</h3>
+        <img src="{{ cm_image }}" alt="confusion matrix" style="max-width:100%;">
+      </div>
+      <div class="card">
+        <h3>ROC Curve & AUC</h3>
+        <img src="{{ roc_image }}" alt="roc curve" style="max-width:100%;">
+      </div>
+    </div>
+
+    <div class="back">
+      <a href="{{ url_for('index') }}" class="btn">Kembali</a>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Used Smartphone Price Predictor</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <h1>Used Smartphone Price Predictor</h1>
+      <p class="subtitle">Masukkan spesifikasi smartphone bekas untuk memprediksi kategori harga (Low / Medium / High)</p>
+      <div class="actions">
+        <a href="{{ url_for('train') }}" class="btn btn-primary">Train Model & Lihat Hasil</a>
+        <a href="{{ url_for('download_model') }}" class="btn">Download Model</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Input Spesifikasi</h2>
+      <form action="{{ url_for('predict') }}" method="post" id="predict-form">
+        <div class="grid">
+          {% for f in features %}
+          <label class="input-group">
+            <span class="label">{{ f }}</span>
+            <input step="any" name="{{ f }}" type="number" placeholder="Masukkan {{ f }}" required>
+          </label>
+          {% endfor %}
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit">Predict</button>
+          <button class="btn btn-ghost" type="reset">Reset</button>
+        </div>
+      </form>
+    </section>
+    <footer>
+      <p>Project UTS - Prediksi Harga Smartphone Bekas • Dataset dari Cellphone.csv</p>
+    </footer>
+  </main>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
